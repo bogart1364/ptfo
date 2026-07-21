@@ -150,7 +150,7 @@ a {
 .hero-image {
   width: 100%;
   max-width: 420px;
-  height: 320px;
+  height: 480px;
   border: 2px solid rgba(255, 255, 255, 0.16);
   object-fit: cover;
   object-position: center;
