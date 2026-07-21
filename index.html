@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-line"></div>
+      <span class="loader-text">ORIN</span>
+    </div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#home">Orin</a>
@@ -30,35 +42,45 @@
     <section class="hero" id="home">
       <div class="container hero-content">
         <div class="hero-copy">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1>Orin</h1>
-          <p class="hero-text">
-            On-Chain developer and leader. I build strong, reliable, growth-driven Web3 experiences for digital products.
+          <p class="eyebrow reveal">Hello, I'm</p>
+          <h1 class="glitch" data-text="Orin">Orin</h1>
+          <p class="hero-text reveal">
+            <span class="typewriter" data-text="On-Chain developer and leader. I build strong, reliable, growth-driven Web3 experiences for digital products."></span>
           </p>
-          <div class="hero-badges">
-            <span>Discord Leader</span>
-            <span>Ledger Educator</span>
-            <span>Web3 Growth</span>
+          <div class="hero-badges reveal">
+            <span class="badge" style="--i:0">Discord Leader</span>
+            <span class="badge" style="--i:1">Ledger Educator</span>
+            <span class="badge" style="--i:2">Web3 Growth</span>
           </div>
-          <div class="hero-actions">
-            <a class="button primary" href="#projects">View Projects</a>
-            <a class="button secondary" href="#contact">Contact Me</a>
+          <div class="hero-actions reveal">
+            <a class="button primary magnetic" href="#projects">View Projects</a>
+            <a class="button secondary magnetic" href="#contact">Contact Me</a>
           </div>
         </div>
-        <div class="hero-image-wrap">
-          <img src="ali.png" alt="Orin profile picture" class="hero-image" />
+        <div class="hero-image-wrap reveal">
+          <div class="image-frame">
+            <img src="ali.png" alt="Orin profile picture" class="hero-image" />
+            <div class="image-glitch"></div>
+          </div>
         </div>
+      </div>
+      <div class="scroll-indicator">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+        <span>Scroll</span>
       </div>
     </section>
 
     <section class="section" id="about">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
+          <span class="section-label">01 / About</span>
           <h2>About</h2>
           <p>I am an On-Chain leader: builder, coder, creator, and designer guiding products from concept to commercial growth. I currently lead the Nabulines Discord community and drive active onboarding, coding, and education programs for Ledger.</p>
         </div>
         <div class="grid columns-2">
-          <div>
+          <div class="reveal">
             <h3>My focus</h3>
             <p>
               Crafting blockchain experiences, onboarding users into Web3, and creating fast, secure product journeys.
@@ -67,13 +89,31 @@
               I build professional interfaces, scalable architecture, and growth-led product processes with a product leader mindset.
             </p>
           </div>
-          <div class="skill-list">
-            <span>On-Chain Onboarding</span>
-            <span>UX/UI Design</span>
-            <span>Full-Stack Development</span>
-            <span>Growth Strategy</span>
-            <span>Web3 Builder</span>
-            <span>Creator & Product Lead</span>
+          <div class="skill-list reveal">
+            <span class="skill-item" style="--i:0">On-Chain Onboarding</span>
+            <span class="skill-item" style="--i:1">UX/UI Design</span>
+            <span class="skill-item" style="--i:2">Full-Stack Development</span>
+            <span class="skill-item" style="--i:3">Growth Strategy</span>
+            <span class="skill-item" style="--i:4">Web3 Builder</span>
+            <span class="skill-item" style="--i:5">Creator & Product Lead</span>
+          </div>
+        </div>
+        <div class="stats-row reveal">
+          <div class="stat">
+            <span class="stat-number" data-target="8">0</span>
+            <span class="stat-label">Projects Shipped</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="500">0</span>
+            <span class="stat-label">Community Members</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="120">0</span>
+            <span class="stat-label">Pages Rescued</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="4.9">0</span>
+            <span class="stat-label">Client Rating</span>
           </div>
         </div>
       </div>
@@ -81,24 +121,45 @@
 
     <section class="section section-alt" id="services">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
+          <span class="section-label">02 / Services</span>
           <h2>Services</h2>
           <p>I deliver on-chain product leadership with design, build, code, and community growth.</p>
         </div>
         <div class="grid service-grid">
-          <article class="card feature-card builder-card">
+          <article class="card feature-card builder-card reveal" style="--i:0">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="6" y="6" width="16" height="16" /><rect x="26" y="6" width="16" height="16" /><rect x="6" y="26" width="16" height="16" /><rect x="26" y="26" width="16" height="16" />
+              </svg>
+            </div>
             <h3>Builder</h3>
             <p>Building on-chain infrastructure, secure flows, and community tools that scale.</p>
           </article>
-          <article class="card feature-card coder-card">
+          <article class="card feature-card coder-card reveal" style="--i:1">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="14,14 6,24 14,34" /><polyline points="34,14 42,24 34,34" /><line x1="28" y1="8" x2="20" y2="40" />
+              </svg>
+            </div>
             <h3>Coder</h3>
             <p>Coding full-stack systems, smart contracts, and polished Web3 interfaces.</p>
           </article>
-          <article class="card feature-card creator-card">
+          <article class="card feature-card creator-card reveal" style="--i:2">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="24" cy="24" r="16" /><circle cx="24" cy="24" r="8" /><circle cx="24" cy="24" r="2" fill="currentColor" />
+              </svg>
+            </div>
             <h3>Creator</h3>
             <p>Turning product vision into engaging digital experiences with creative momentum.</p>
           </article>
-          <article class="card feature-card growth-card">
+          <article class="card feature-card growth-card reveal" style="--i:3">
+            <div class="card-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="6,36 16,24 24,30 34,16 42,10" /><polyline points="34,16 42,16 42,10" />
+              </svg>
+            </div>
             <h3>Growth</h3>
             <p>Driving adoption, engagement, and wallet security awareness across communities.</p>
           </article>
@@ -108,20 +169,24 @@
 
     <section class="section section-alt" id="activities">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
+          <span class="section-label">03 / Activities</span>
           <h2>Activities</h2>
           <p>Current leadership and campaign work shaping onboarding, education, and growth in Web3.</p>
         </div>
         <div class="grid project-grid">
-          <article class="card project-card">
+          <article class="card project-card reveal" style="--i:0">
+            <div class="card-number">01</div>
             <h3>Discord Leader – Nabulines</h3>
             <p>Leading Nabulines community operations, engagement, and on-chain onboarding conversations.</p>
           </article>
-          <article class="card project-card">
+          <article class="card project-card reveal" style="--i:1">
+            <div class="card-number">02</div>
             <h3>Onboarding & Vibe Coding</h3>
             <p>Designing active onboarding flows, coding experiences, and community vibes for Web3 builders.</p>
           </article>
-          <article class="card project-card">
+          <article class="card project-card reveal" style="--i:2">
+            <div class="card-number">03</div>
             <h3>Ledger Education Program</h3>
             <p>Delivering educational and security training around wallet protection, safe onboarding, and user growth.</p>
           </article>
@@ -131,25 +196,29 @@
 
     <section class="section section-alt" id="projects">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
+          <span class="section-label">04 / Projects</span>
           <h2>Projects</h2>
           <p>Current campaigns and product work that blend onboarding security education and Web3 growth</p>
         </div>
         <div class="grid project-grid">
-          <article class="card project-card">
+          <article class="card project-card reveal" style="--i:0">
+            <div class="card-number">01</div>
             <h3>Zero to Web3</h3>
             <p>A comprehensive 7-chapter guide covering everything from account creation to Web3 projects. Master Crypto Twitter and blockchain fundamentals.</p>
-            <a href="chapters.html" class="button small">Explore Chapters</a>
+            <a href="chapters.html" class="button small magnetic">Explore Chapters</a>
           </article>
-          <article class="card project-card">
+          <article class="card project-card reveal" style="--i:1">
+            <div class="card-number">02</div>
             <h3>Ledger Education Campaign</h3>
             <p>Delivering active training programs around wallet security, safe onboarding, and growth-driven engagement for Ledger users.</p>
-            <a href="#" class="button small">Details</a>
+            <a href="#" class="button small magnetic">Details</a>
           </article>
-          <article class="card project-card">
+          <article class="card project-card reveal" style="--i:2">
+            <div class="card-number">03</div>
             <h3>On-Chain Engagement & Growth</h3>
             <p>Building onboarding, coding experiences, and educational touchpoints that increase engagement and secure product adoption.</p>
-            <a href="#" class="button small">Details</a>
+            <a href="#" class="button small magnetic">Details</a>
           </article>
         </div>
       </div>
@@ -157,12 +226,13 @@
 
     <section class="section" id="vibe-coding">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
+          <span class="section-label">05 / Vibe Coding</span>
           <h2>Vibe Coding & Apps</h2>
           <p>A collection of apps and tools built with passion — from Web3 platforms to sleek web experiences.</p>
         </div>
         <div class="showcase-grid">
-          <a href="https://www.namasaz.co/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://www.namasaz.co/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:0">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://www.namasaz.co/" alt="Namasaz" loading="lazy" />
             </div>
@@ -173,7 +243,7 @@
             </div>
           </a>
 
-          <a href="https://webtools-teal.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://webtools-teal.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:1">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://webtools-teal.vercel.app/" alt="Rescue Sprint" loading="lazy" />
             </div>
@@ -184,7 +254,7 @@
             </div>
           </a>
 
-          <a href="https://echoes-drab.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://echoes-drab.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:2">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://echoes-drab.vercel.app/" alt="Echoes" loading="lazy" />
             </div>
@@ -195,7 +265,7 @@
             </div>
           </a>
 
-          <a href="https://hunterlead.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://hunterlead.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:3">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://hunterlead.vercel.app/" alt="LeadHunt" loading="lazy" />
             </div>
@@ -206,7 +276,7 @@
             </div>
           </a>
 
-          <a href="https://saminehbeauty.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://saminehbeauty.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:4">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://saminehbeauty.vercel.app/" alt="Samineh Beauty" loading="lazy" />
             </div>
@@ -217,7 +287,7 @@
             </div>
           </a>
 
-          <a href="https://nyc-gym.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://nyc-gym.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:5">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://nyc-gym.vercel.app/" alt="Emergent" loading="lazy" />
             </div>
@@ -228,7 +298,7 @@
             </div>
           </a>
 
-          <a href="https://solana-swap-agent.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://solana-swap-agent.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:6">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://solana-swap-agent.vercel.app/" alt="Swap Agent" loading="lazy" />
             </div>
@@ -239,7 +309,7 @@
             </div>
           </a>
 
-          <a href="https://ochainappstore.vercel.app/" target="_blank" rel="noopener" class="showcase-card">
+          <a href="https://ochainappstore.vercel.app/" target="_blank" rel="noopener" class="showcase-card reveal" style="--i:7">
             <div class="showcase-preview">
               <img src="https://image.thum.io/get/width/600/crop/400/https://ochainappstore.vercel.app/" alt="On-Chain App Store" loading="lazy" />
             </div>
@@ -255,42 +325,43 @@
 
     <section class="section" id="contact">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
+          <span class="section-label">06 / Contact</span>
           <h2>Contact</h2>
-          <p>If you want to collaborate or start a new Web3 campaign, drop a message and I’ll get back to you.</p>
+          <p>If you want to collaborate or start a new Web3 campaign, drop a message and I'll get back to you.</p>
         </div>
         <div class="contact-layout">
-          <div class="contact-grid">
+          <div class="contact-grid reveal">
             <div class="social-row">
-              <a class="social-icon" href="mailto:Ali.peirovii@gmail.com" aria-label="Email" title="Email">
+              <a class="social-icon magnetic" href="mailto:Ali.peirovii@gmail.com" aria-label="Email" title="Email">
                 <span class="contact-icon">
                   <img src="icons/email.svg" alt="Email" class="social-svg" />
                 </span>
                 <span class="sr-only">Email</span>
               </a>
 
-              <a class="social-icon" href="https://www.linkedin.com/in/ali-peirovi-2980b5335" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <a class="social-icon magnetic" href="https://www.linkedin.com/in/ali-peirovi-2980b5335" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
                 <span class="contact-icon">
                   <img src="icons/linkedin.svg" alt="LinkedIn" class="social-svg" />
                 </span>
                 <span class="sr-only">LinkedIn</span>
               </a>
 
-              <a class="social-icon" href="https://discord.gg/OrinBase" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
+              <a class="social-icon magnetic" href="https://discord.gg/OrinBase" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
                 <span class="contact-icon">
                   <img src="icons/discord.svg" alt="Discord" class="social-svg" />
                 </span>
                 <span class="sr-only">Discord</span>
               </a>
 
-              <a class="social-icon" href="https://x.com/OrinBase" target="_blank" rel="noopener" aria-label="X" title="X">
+              <a class="social-icon magnetic" href="https://x.com/OrinBase" target="_blank" rel="noopener" aria-label="X" title="X">
                 <span class="contact-icon">
                   <img src="icons/x.svg" alt="X" class="social-svg" />
                 </span>
                 <span class="sr-only">X</span>
               </a>
 
-              <a class="social-icon" href="https://t.me/OrinBase" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+              <a class="social-icon magnetic" href="https://t.me/OrinBase" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
                 <span class="contact-icon">
                   <img src="icons/telegram.svg" alt="Telegram" class="social-svg" />
                 </span>
@@ -301,14 +372,14 @@
               <img src="orin.png" alt="Orin avatar" class="avatar-image" />
             </div>
           </div>
-          <form class="contact-form" action="mailto:Ali.peirovii@gmail.com" method="post" enctype="text/plain" tabindex="-1">
+          <form class="contact-form reveal" action="mailto:Ali.peirovii@gmail.com" method="post" enctype="text/plain" tabindex="-1">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" placeholder="Your name" required />
             <label for="email">Email</label>
             <input id="email" name="email" type="email" placeholder="Your email" required />
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="6" placeholder="Tell me about your project" required></textarea>
-            <button class="button primary" type="submit">Send message</button>
+            <button class="button primary magnetic" type="submit">Send message</button>
           </form>
         </div>
       </div>
