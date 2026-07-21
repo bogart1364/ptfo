@@ -1156,7 +1156,7 @@ a {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #0d1117;
+  background: linear-gradient(135deg, rgba(107, 115, 255, 0.15), rgba(34, 211, 238, 0.1));
 }
 
 .showcase-preview img {
