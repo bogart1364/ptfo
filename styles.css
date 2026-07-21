@@ -661,11 +661,247 @@ a {
   border-color: rgba(107, 115, 255, 0.75);
 }
 
-.site-footer {
-  padding: 1.5rem 0;
-  text-align: center;
-  color: var(--muted);
+/* ============================================
+   SHOWCASE SECTION — Vibe Coding & Apps
+   ============================================ */
+
+#vibe-coding {
+  padding: 6rem 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(107, 115, 255, 0.08), transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.06), transparent 50%);
 }
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.showcase-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(107, 115, 255, 0.0), rgba(34, 211, 238, 0.0));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: background 0.4s ease;
+  z-index: 2;
+}
+
+.showcase-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(107, 115, 255, 0.35);
+  box-shadow: 0 32px 80px rgba(107, 115, 255, 0.15),
+              0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.showcase-card:hover::before {
+  background: linear-gradient(135deg, rgba(107, 115, 255, 0.5), rgba(34, 211, 238, 0.5));
+}
+
+/* Preview / Screenshot */
+.showcase-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.showcase-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  filter: brightness(0.92) saturate(1.05);
+}
+
+.showcase-card:hover .showcase-preview img {
+  transform: scale(1.05);
+  filter: brightness(1) saturate(1.15);
+}
+
+.showcase-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(8, 16, 31, 0.0) 0%, rgba(8, 16, 31, 0.75) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.showcase-card:hover .showcase-overlay {
+  opacity: 1;
+}
+
+.showcase-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transform: translateY(12px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.showcase-card:hover .showcase-link {
+  transform: translateY(0);
+}
+
+.showcase-link:hover {
+  background: rgba(107, 115, 255, 0.35);
+}
+
+/* Info section */
+.showcase-info {
+  padding: 1.4rem 1.6rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.showcase-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: #b8f0ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.showcase-info h3 {
+  margin: 0.3rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.showcase-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* Animated shimmer on hover */
+.showcase-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.showcase-card:hover::after {
+  left: 125%;
+}
+
+/* Glow pulse on card */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 32px 80px rgba(107, 115, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.15); }
+  50% { box-shadow: 0 32px 80px rgba(107, 115, 255, 0.2), 0 8px 32px rgba(34, 211, 238, 0.1); }
+}
+
+.showcase-card:hover {
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* Floating tag animation */
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.showcase-card:hover .showcase-tag {
+  animation: floatTag 2s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #vibe-coding .section-header {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* End Showcase */
+
+/* ============================================
+   SCROLL-REVEAL ANIMATION
+   ============================================ */
+
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger delay for grid items */
+.showcase-grid .showcase-card:nth-child(1).reveal-ready { transition-delay: 0s; }
+.showcase-grid .showcase-card:nth-child(2).reveal-ready { transition-delay: 0.08s; }
+.showcase-grid .showcase-card:nth-child(3).reveal-ready { transition-delay: 0.16s; }
+.showcase-grid .showcase-card:nth-child(4).reveal-ready { transition-delay: 0.24s; }
+.showcase-grid .showcase-card:nth-child(5).reveal-ready { transition-delay: 0.32s; }
+.showcase-grid .showcase-card:nth-child(6).reveal-ready { transition-delay: 0.4s; }
+.showcase-grid .showcase-card:nth-child(7).reveal-ready { transition-delay: 0.48s; }
+.showcase-grid .showcase-card:nth-child(8).reveal-ready { transition-delay: 0.56s; }
 
 @media (max-width: 900px) {
   .hero-content,
@@ -700,4 +936,10 @@ a {
   .main-nav.open {
     display: flex;
   }
+}
+
+.site-footer {
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--muted);
 }
