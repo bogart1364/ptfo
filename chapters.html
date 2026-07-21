@@ -4,94 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zero to Web3 - Chapters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* Main Background */
     main {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      min-height: 100vh;
-      position: relative;
-    }
-
-    main::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-image: 
-        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .section {
       position: relative;
       z-index: 1;
     }
 
-    .chapters-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 60px 20px;
-      position: relative;
-      z-index: 2;
+    .chapters-page {
+      padding: 8rem 0 4rem;
+    }
+
+    .breadcrumb {
+      margin-bottom: 3rem;
+    }
+
+    .breadcrumb a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text);
+      transform: translateX(-4px);
     }
 
     .chapters-header {
       text-align: center;
-      margin-bottom: 60px;
-      animation: fadeInDown 0.6s ease;
-    }
-
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      margin-bottom: 4rem;
     }
 
     .chapters-header h1 {
-      font-size: 3rem;
-      margin-bottom: 15px;
-      background: linear-gradient(135deg, #00d4ff 0%, #0099ff 50%, #667eea 100%);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      margin: 0 0 1rem;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-weight: 800;
-      letter-spacing: -1px;
     }
 
     .chapters-header p {
-      font-size: 1.1rem;
-      color: #b0b8d4;
+      color: var(--muted);
+      font-size: 1.05rem;
       max-width: 600px;
       margin: 0 auto;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
     }
 
     .chapter-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 32px;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 0;
+      padding: 2rem;
       display: flex;
       flex-direction: column;
-      backdrop-filter: blur(10px);
-      position: relative;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
 
@@ -100,132 +86,165 @@
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
+      width: 100%;
       height: 3px;
-      background: linear-gradient(90deg, #00d4ff 0%, #667eea 100%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .chapter-card::after {
+      content: '';
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.03);
+      font-family: 'Space Grotesk', monospace;
+      line-height: 1;
+    }
+
+    .chapter-card:nth-child(1)::after { content: '01'; }
+    .chapter-card:nth-child(2)::after { content: '02'; }
+    .chapter-card:nth-child(3)::after { content: '03'; }
+    .chapter-card:nth-child(4)::after { content: '04'; }
+    .chapter-card:nth-child(5)::after { content: '05'; }
+    .chapter-card:nth-child(6)::after { content: '06'; }
+    .chapter-card:nth-child(7)::after { content: '07'; }
+
     .chapter-card:hover {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
-      border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2), 0 0 40px rgba(0, 212, 255, 0.1);
-      transform: translateY(-8px);
+      transform: translateY(-4px);
+      border-color: rgba(107, 115, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .chapter-card:hover::before {
-      opacity: 1;
-    }
-
-    .chapter-number {
-      font-size: 0.8rem;
-      color: #00d4ff;
-      font-weight: 700;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      opacity: 0.9;
-    }
-
-    .chapter-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #ffffff;
-      line-height: 1.4;
-    }
-
-    .chapter-description {
-      font-size: 0.95rem;
-      color: #b0b8d4;
-      margin-bottom: 24px;
-      flex-grow: 1;
-      line-height: 1.6;
-    }
-
-    .chapter-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .btn-view {
-      flex: 1;
-      padding: 13px 22px;
-      background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 10px 25px rgba(0, 212, 255, 0.2);
-    }
-
-    .btn-view:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(0, 212, 255, 0.3);
-    }
-
-    .btn-view.locked {
-      background: linear-gradient(135deg, #5a5a7a 0%, #3a3a5a 100%);
-      cursor: not-allowed;
-      box-shadow: 0 10px 25px rgba(90, 90, 122, 0.2);
-    }
-
-    .btn-view.locked:hover {
-      transform: none;
-      box-shadow: 0 10px 25px rgba(90, 90, 122, 0.2);
+      transform: scaleX(1);
     }
 
     .locked-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 193, 7, 0.15);
+      gap: 0.4rem;
+      padding: 0.3rem 0.7rem;
+      background: rgba(255, 193, 7, 0.1);
       color: #ffc107;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      margin-bottom: 12px;
-      border: 1px solid rgba(255, 193, 7, 0.3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 193, 7, 0.2);
+      border-radius: 0;
+      margin-bottom: 1rem;
+      width: fit-content;
     }
 
     .locked-badge.unlocked {
-      background: rgba(76, 175, 80, 0.15);
+      background: rgba(76, 175, 80, 0.1);
       color: #4caf50;
-      border-color: rgba(76, 175, 80, 0.3);
+      border-color: rgba(76, 175, 80, 0.2);
     }
 
     .lock-icon {
-      width: 16px;
-      height: 16px;
-      display: inline-block;
+      width: 14px;
+      height: 14px;
     }
 
+    .chapter-number {
+      font-size: 0.7rem;
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .chapter-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 0.8rem;
+      line-height: 1.4;
+    }
+
+    .chapter-description {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex-grow: 1;
+      margin: 0 0 1.5rem;
+    }
+
+    .btn-view {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-view::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-view:hover {
+      transform: translateY(-2px);
+      border-color: rgba(107, 115, 255, 0.5);
+      background: rgba(107, 115, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(107, 115, 255, 0.15);
+    }
+
+    .btn-view:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-view.locked {
+      border-color: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .btn-view.locked:hover {
+      border-color: rgba(255, 193, 7, 0.3);
+      background: rgba(255, 193, 7, 0.05);
+      box-shadow: none;
+    }
+
+    /* Modal */
     .verification-modal {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.7);
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
       z-index: 1000;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(8px);
-      animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      backdrop-filter: blur(12px);
     }
 
     .verification-modal.active {
@@ -233,283 +252,198 @@
     }
 
     .modal-content {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-      border-radius: 20px;
-      padding: 50px;
-      max-width: 500px;
+      background: linear-gradient(135deg, #0d1420 0%, #08101f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3rem;
+      max-width: 480px;
       width: 90%;
       text-align: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.1);
       position: relative;
-      animation: slideUp 0.4s ease;
+      animation: modalIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes slideUp {
+    @keyframes modalIn {
       from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(20px) scale(0.98);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    .modal-header {
-      margin-bottom: 30px;
-    }
-
     .modal-icon {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 20px;
-      background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .modal-icon svg {
-      width: 45px;
-      height: 45px;
+      width: 32px;
+      height: 32px;
     }
 
     .modal-header h2 {
-      font-size: 1.8rem;
-      color: #ffffff;
-      margin-bottom: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin: 0 0 0.5rem;
       font-weight: 700;
     }
 
     .modal-header p {
-      color: #b0b8d4;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
     }
 
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 30px;
+    .modal-text {
+      margin: 1.5rem 0;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
     }
 
-    .btn-primary {
-      padding: 14px 28px;
-      background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+    .twitter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1DA1F2;
       color: white;
-      border: none;
-      border-radius: 10px;
+      padding: 0.8rem 1.5rem;
+      border-radius: 0;
+      text-decoration: none;
       font-weight: 600;
-      cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.88rem;
       transition: all 0.3s ease;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      box-shadow: 0 10px 25px rgba(0, 212, 255, 0.2);
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .twitter-link:hover {
+      background: #1a8cd8;
       transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(0, 212, 255, 0.3);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      padding: 12px 24px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #b0b8d4;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .verification-checkbox {
-      margin: 25px 0;
+      margin: 1.5rem 0;
       text-align: left;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .verification-checkbox label {
       display: flex;
       align-items: center;
       cursor: pointer;
-      font-size: 0.95rem;
-      color: #b0b8d4;
-      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .verification-checkbox input[type="checkbox"] {
-      margin-right: 12px;
-      width: 18px;
-      height: 18px;
+      margin-right: 0.75rem;
+      width: 16px;
+      height: 16px;
       cursor: pointer;
-      accent-color: #00d4ff;
+      accent-color: var(--primary);
     }
 
-    .twitter-link {
-      display: inline-block;
-      background: #1DA1F2;
-      color: white;
-      padding: 13px 28px;
-      border-radius: 24px;
-      text-decoration: none;
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #08101f;
+      border: none;
+      border-radius: 0;
       font-weight: 600;
-      margin: 15px 0;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 10px 25px rgba(29, 161, 242, 0.2);
     }
 
-    .twitter-link:hover {
-      background: #1a8cd8;
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(29, 161, 242, 0.3);
+      box-shadow: 0 8px 24px rgba(107, 115, 255, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      padding: 0.7rem 1.5rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .close-modal {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 28px;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 1.5rem;
       cursor: pointer;
-      color: #b0b8d4;
-      transition: all 0.3s ease;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      color: var(--muted);
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.3s ease;
     }
 
     .close-modal:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-    }
-
-    /* Breadcrumb */
-    .breadcrumb {
-      margin-bottom: 30px;
-    }
-
-    .breadcrumb a {
-      color: #00d4ff;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .breadcrumb a:hover {
-      color: #0099ff;
-      transform: translateX(-3px);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
     }
 
     @media (max-width: 768px) {
-      .chapters-header h1 {
-        font-size: 2.2rem;
-      }
-
       .chapters-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
       }
 
       .modal-content {
-        padding: 35px 25px;
+        padding: 2rem 1.5rem;
       }
-
-      .chapter-card {
-        padding: 24px;
-      }
-    }
-
-    .section {
-      padding: 60px 0;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Modal text styling */
-    .modal-text {
-      margin: 20px 0;
-      text-align: left;
-      color: #b0b8d4;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    /* Header styling for dark theme */
-    .site-header {
-      background: rgba(26, 26, 46, 0.95);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-    }
-
-    .site-header .logo {
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 1.5rem;
-    }
-
-    .site-header .main-nav a {
-      color: #b0b8d4;
-      text-decoration: none;
-      transition: color 0.3s ease;
-      font-weight: 500;
-    }
-
-    .site-header .main-nav a:hover {
-      color: #00d4ff;
-    }
-
-    .site-header .menu-toggle {
-      background: none;
-      border: none;
-    }
-
-    .site-header .menu-toggle span {
-      background: #b0b8d4;
-    }
-
-    /* Footer styling for dark theme */
-    .site-footer {
-      background: linear-gradient(135deg, #0f1a2e 0%, #1a1a2e 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: #b0b8d4;
-    }
-
-    .site-footer p {
-      color: #b0b8d4;
     }
   </style>
 </head>
 <body>
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-line"></div>
+      <span class="loader-text">ORIN</span>
+    </div>
+  </div>
+
+  <canvas id="particles"></canvas>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html">Orin</a>
@@ -530,21 +464,20 @@
   </header>
 
   <main>
-    <section class="section" style="padding-top: 100px;">
+    <section class="chapters-page">
       <div class="container">
-        <div class="breadcrumb">
+        <div class="breadcrumb reveal">
           <a href="index.html">← Back to Portfolio</a>
         </div>
 
-      <div class="chapters-container">
-          <div class="chapters-header">
-            <h1>Zero to Web3</h1>
-            <p>Master Crypto Twitter and Web3 from scratch. 7 comprehensive chapters covering everything from account creation to Web3 projects.</p>
-          </div>
+        <div class="chapters-header reveal">
+          <span class="section-label">01 / Guide</span>
+          <h1>Zero to Web3</h1>
+          <p>Master Crypto Twitter and Web3 from scratch. 7 comprehensive chapters covering everything from account creation to Web3 projects.</p>
+        </div>
 
-          <div class="chapters-grid" id="chaptersGrid">
-            <!-- Chapters will be inserted here by JavaScript -->
-          </div>
+        <div class="chapters-grid" id="chaptersGrid">
+          <!-- Chapters will be inserted here by JavaScript -->
         </div>
       </div>
     </section>
@@ -570,7 +503,7 @@
       </div>
 
       <a href="https://x.com/OrinBase" target="_blank" rel="noopener" class="twitter-link">
-        👉 Follow @OrinBase on X
+        Follow @OrinBase on X
       </a>
 
       <div class="verification-checkbox">
@@ -646,35 +579,46 @@
 
     function initChapters() {
       const grid = document.getElementById('chaptersGrid');
-      grid.innerHTML = chapters.map(chapter => {
+      grid.innerHTML = chapters.map((chapter, index) => {
         const isUnlocked = isChapterUnlocked(chapter.id);
-        const lockIcon = `<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
-        const unlockIcon = `<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.2 1M15 7v4"></path></svg>`;
+        const lockIcon = `<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+        const unlockIcon = `<svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.2 1M15 7v4"></path></svg>`;
         return `
-          <div class="chapter-card">
+          <div class="chapter-card reveal" style="--i:${index}">
             <span class="locked-badge ${isUnlocked ? 'unlocked' : ''}">
-              ${lockIcon}
-              ${isUnlocked ? '✓ Unlocked' : 'Locked'}
+              ${isUnlocked ? unlockIcon : lockIcon}
+              ${isUnlocked ? 'Unlocked' : 'Locked'}
             </span>
             <div class="chapter-number">Chapter ${chapter.id}</div>
             <h3 class="chapter-title">${chapter.title}</h3>
             <p class="chapter-description">${chapter.description}</p>
-            <div class="chapter-actions">
-              <button class="btn-view ${!isUnlocked ? 'locked' : ''}" onclick="handleChapterAction(${chapter.id}, '${chapter.file}')">
-                ${isUnlocked ? '⬇️ Download' : '🔓 Unlock'}
-              </button>
-            </div>
+            <button class="btn-view ${!isUnlocked ? 'locked' : ''}" onclick="handleChapterAction(${chapter.id}, '${chapter.file}')">
+              ${isUnlocked ? 'Download' : 'Unlock'}
+            </button>
           </div>
         `;
       }).join('');
+
+      // Re-observe new elements for scroll reveal
+      const revealElements = document.querySelectorAll('.reveal:not(.revealed)');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.style.getPropertyValue('--i') || 0;
+            setTimeout(() => {
+              entry.target.classList.add('revealed');
+            }, delay * 100);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      revealElements.forEach(el => revealObserver.observe(el));
     }
 
     function handleChapterAction(chapterId, filePath) {
       if (isChapterUnlocked(chapterId)) {
-        // Download the chapter
         downloadFile(filePath, `Chapter_${chapterId}.pdf`);
       } else {
-        // Show verification modal
         selectedChapter = chapterId;
         const chapter = chapters.find(c => c.id === chapterId);
         document.getElementById('chapterName').textContent = `Chapter ${chapterId}: ${chapter.title}`;
@@ -707,7 +651,6 @@
         closeModal();
         initChapters();
 
-        // Download the chapter
         const chapter = chapters.find(c => c.id === selectedChapter);
         setTimeout(() => {
           downloadFile(chapter.file, `Chapter_${selectedChapter}.pdf`);
@@ -729,14 +672,12 @@
       document.body.removeChild(link);
     }
 
-    // Close modal when clicking outside
     document.getElementById('verificationModal')?.addEventListener('click', function(e) {
       if (e.target === this) {
         closeModal();
       }
     });
 
-    // Initialize chapters on page load
     document.addEventListener('DOMContentLoaded', initChapters);
   </script>
 </body>
