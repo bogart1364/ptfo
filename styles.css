@@ -178,11 +178,25 @@ body {
 /* ============================================
    TYPEWRITER
    ============================================ */
+.typewriter {
+  min-height: 1.5em;
+}
+
 .typewriter::after {
   content: '|';
   animation: blink 0.8s step-end infinite;
   color: var(--secondary);
   font-weight: 300;
+}
+
+/* Fallback: show text if JS fails */
+@media (prefers-reduced-motion: reduce) {
+  .typewriter::before {
+    content: attr(data-text);
+  }
+  .typewriter::after {
+    display: none;
+  }
 }
 
 @keyframes blink {

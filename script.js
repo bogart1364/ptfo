@@ -9,6 +9,15 @@ window.addEventListener('load', () => {
   }, 1200);
 });
 
+// Fallback: force hide loader if something goes wrong
+setTimeout(() => {
+  const loader = document.getElementById('loader');
+  if (loader && !loader.classList.contains('loaded')) {
+    loader.classList.add('loaded');
+    document.body.classList.add('loaded');
+  }
+}, 3000);
+
 // ============================================
 // PARTICLES
 // ============================================
@@ -118,7 +127,14 @@ if (typewriter) {
       setTimeout(type, 30);
     }
   }
+  // Start typewriter after loader
   setTimeout(type, 1800);
+  // Fallback: if loader fails, show text anyway
+  setTimeout(() => {
+    if (i === 0 && text) {
+      typewriter.textContent = text;
+    }
+  }, 3500);
 }
 
 // ============================================
