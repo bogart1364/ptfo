@@ -692,30 +692,11 @@ a {
               box-shadow 0.4s ease;
 }
 
-.showcase-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(107, 115, 255, 0.0), rgba(34, 211, 238, 0.0));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  transition: background 0.4s ease;
-  z-index: 2;
-}
-
 .showcase-card:hover {
   transform: translateY(-8px) scale(1.01);
   border-color: rgba(107, 115, 255, 0.35);
   box-shadow: 0 32px 80px rgba(107, 115, 255, 0.15),
               0 8px 32px rgba(0, 0, 0, 0.2);
-}
-
-.showcase-card:hover::before {
-  background: linear-gradient(135deg, rgba(107, 115, 255, 0.5), rgba(34, 211, 238, 0.5));
 }
 
 /* Preview / Screenshot */
@@ -815,25 +796,6 @@ a {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.65;
-}
-
-/* Animated shimmer on hover */
-.showcase-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.7s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.showcase-card:hover::after {
-  left: 125%;
 }
 
 /* Glow pulse on card */
