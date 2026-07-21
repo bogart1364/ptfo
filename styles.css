@@ -150,19 +150,10 @@ a {
 .hero-image {
   width: 100%;
   max-width: 420px;
+  height: 320px;
   border: 2px solid rgba(255, 255, 255, 0.16);
   object-fit: cover;
-}
-
-.hero-image-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -20px;
-  background: linear-gradient(135deg, rgba(107, 115, 255, 0.3), rgba(34, 211, 238, 0.2));
-  filter: blur(40px);
-  opacity: 0.6;
-  z-index: -1;
-  animation: glowPulse 4s ease-in-out infinite;
+  object-position: center;
 }
 
 .eyebrow {
