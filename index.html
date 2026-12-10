@@ -43,6 +43,8 @@
       <nav class="main-nav">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#featured">Featured work</a>
         <a href="#services">Services</a>
         <a href="#activities">Activities</a>
         <a href="#projects">Projects</a>
@@ -128,6 +130,79 @@
             <span class="stat-number" data-target="4.9">0</span>
             <span class="stat-label">Client Rating</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Experience</span>
+          <h2>Experience</h2>
+          <p>Education and community programs, and my own studio.</p>
+        </div>
+        <div class="exp-list">
+          <article class="card exp-item reveal">
+            <div class="exp-head">
+              <h3>Manager, Nabu Labs</h3>
+              <span class="exp-meta">Nabulines ecosystem · 2023 – Present</span>
+            </div>
+            <p>Run the education and engagement programs of Nabu Labs, built around Ledger hardware wallet security and safe onboarding.</p>
+            <ul class="exp-points">
+              <li>About 200 live events and onboarding classes, with 30 to 180 attendees each. Peaks in December 2025: 140+ at a strategy stage and 130+ at Ledger Trivia.</li>
+              <li>Weekly trivia (70 to 80+ attendees) and daily InfoFi stages (50+ average audience).</li>
+              <li>Workshops on hardware wallet security, scam awareness and protecting crypto assets.</li>
+              <li>Classes on creating content for AI and crypto platforms, and on using AI tools for content and daily tasks.</li>
+              <li>Hosted introduction and onboarding sessions for about 3 partner companies.</li>
+              <li>Built a progression system with roles and promotions: 15 members promoted in December 2025.</li>
+            </ul>
+            <p class="exp-note">Figures are estimates, taken from the community's monthly report. <a href="reports/nabu-labs-report-dec-2025.pdf" target="_blank" rel="noopener">Read the December 2025 report (PDF)</a></p>
+          </article>
+          <article class="card exp-item reveal">
+            <div class="exp-head">
+              <h3>Founder, Namasaz</h3>
+              <span class="exp-meta">Architecture and facade design studio</span>
+            </div>
+            <p>I run my own architecture and facade design studio, and designed and built its website myself.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="featured">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Featured work</span>
+          <h2>Featured work</h2>
+          <p>Recent on-chain products, with the code open on GitHub.</p>
+        </div>
+        <div class="grid project-grid">
+          <article class="card project-card reveal" style="--i:0">
+            <h3>AgentDesk</h3>
+            <p>A control plane for AI agents that pay for APIs with x402 on Base. People create and fund agents, set spend caps and merchant allowlists, watch spending live, and halt an agent instantly. Identity is checked with Base Verify.</p>
+            <p>Runs in a local demo mode or in chain mode, with AgentRegistry and PolicyEngine contracts deployed on Base Sepolia (testnet).</p>
+            <ul class="tag-list"><li>Solidity</li><li>Base</li><li>x402</li><li>Node API</li></ul>
+            <a href="https://github.com/bogart1364/AgentDesk" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+          </article>
+          <article class="card project-card reveal" style="--i:1">
+            <h3>Bond</h3>
+            <p>Non-custodial USDC escrow on Base. The payer locks funds in an open-source contract, the payee delivers, and the payer's confirmation releases the money. Disputes go to one arbiter, and an abandoned link refunds the payer after the deadline plus a 48-hour grace period.</p>
+            <p>No backend and no accounts: the frontend is static and reads everything from the chain. Includes tests and CI.</p>
+            <ul class="tag-list"><li>Solidity 0.8</li><li>Foundry</li><li>OpenZeppelin</li><li>USDC</li></ul>
+            <a href="https://github.com/bogart1364/Bond" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+          </article>
+          <article class="card project-card reveal" style="--i:2">
+            <h3>Echoes</h3>
+            <p>A front-end for recording, tokenizing and listening to voice stories on Solana. Recording, wallet connection, AI audio cleanup and the devnet mint are real. The marketplace prices are simulated, and the README says so.</p>
+            <ul class="tag-list"><li>Next.js</li><li>Solana</li><li>TypeScript</li></ul>
+            <a href="https://github.com/bogart1364/ECHOES" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+          </article>
+          <article class="card project-card reveal" style="--i:3">
+            <h3>Trade Agent</h3>
+            <p>A command console for Solana: type a swap or transfer in English or Persian, preview it, and approve it in your own wallet. Keys never leave the wallet. Routing comes from Jupiter and market data from DexScreener.</p>
+            <ul class="tag-list"><li>Next.js</li><li>Solana</li><li>Jupiter</li><li>Tests and CI</li></ul>
+            <a href="https://github.com/bogart1364/solana-swap-agent" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+          </article>
         </div>
       </div>
     </section>
