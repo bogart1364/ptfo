@@ -6,7 +6,7 @@ window.addEventListener('load', () => {
   setTimeout(() => {
     loader.classList.add('loaded');
     document.body.classList.add('loaded');
-  }, 1200);
+  }, 400);
 });
 
 // Fallback: force hide loader if something goes wrong
@@ -16,7 +16,7 @@ setTimeout(() => {
     loader.classList.add('loaded');
     document.body.classList.add('loaded');
   }
-}, 3000);
+}, 1800);
 
 // ============================================
 // PARTICLES
@@ -101,7 +101,8 @@ const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
 
 menuToggle?.addEventListener('click', () => {
-  mainNav?.classList.toggle('open');
+  const isOpen = mainNav?.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(!!isOpen));
 });
 
 const navLinks = document.querySelectorAll('.main-nav a');
@@ -109,6 +110,7 @@ navLinks.forEach(link => {
   link.addEventListener('click', () => {
     if (mainNav?.classList.contains('open')) {
       mainNav.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded', 'false');
     }
   });
 });
@@ -119,22 +121,21 @@ navLinks.forEach(link => {
 const typewriter = document.querySelector('.typewriter');
 if (typewriter) {
   const text = typewriter.getAttribute('data-text');
-  let i = 0;
-  function type() {
-    if (i < text.length) {
-      typewriter.textContent += text.charAt(i);
-      i++;
-      setTimeout(type, 30);
-    }
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && text) {
+    typewriter.setAttribute('aria-label', text);
+    typewriter.textContent = '';
+    let i = 0;
+    const type = () => {
+      if (i < text.length) {
+        typewriter.textContent += text.charAt(i++);
+        setTimeout(type, 14);
+      }
+    };
+    setTimeout(type, 500);
+    // Safety net: never leave the hero text incomplete
+    setTimeout(() => { typewriter.textContent = text; i = text.length; }, 3500);
   }
-  // Start typewriter after loader
-  setTimeout(type, 1800);
-  // Fallback: if loader fails, show text anyway
-  setTimeout(() => {
-    if (i === 0 && text) {
-      typewriter.textContent = text;
-    }
-  }, 3500);
 }
 
 // ============================================
@@ -225,47 +226,16 @@ magneticElements.forEach(el => {
 });
 
 // ============================================
-// SOCIAL ICONS
-// ============================================
-const socialIcons = document.querySelectorAll('.social-icon');
-const contactForm = document.querySelector('.contact-form');
-
-socialIcons.forEach(icon => {
-  icon.addEventListener('click', (e) => {
-    e.preventDefault();
-    const href = icon.getAttribute('href');
-
-    if (href.startsWith('mailto:')) {
-      window.location.href = href;
-    } else {
-      window.open(href, '_blank', 'noopener');
-    }
-
-    if (contactForm) {
-      contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => {
-        contactForm.classList.add('focus-pulse');
-        contactForm.focus({ preventScroll: true });
-      }, 450);
-      setTimeout(() => contactForm.classList.remove('focus-pulse'), 1500);
-    }
-  });
-  icon.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      icon.click();
-    }
-  });
-});
-
-// ============================================
 // SMOOTH SCROLL FOR NAV
 // ============================================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
+    const href = this.getAttribute('href');
+    if (!href || href.length < 2) return;
+    let target = null;
+    try { target = document.querySelector(href); } catch (_) { return; }
     if (target) {
+      e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });

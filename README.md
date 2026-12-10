@@ -1,19 +1,16 @@
-# Portfolio Website
+# Orin: portfolio
 
-This is a simple portfolio website built with HTML, CSS, and JavaScript.
+Personal portfolio of Orin, an on-chain product lead, builder and Web3 educator.
+Live site: https://aliorin.vercel.app
 
-## Files
+## Stack
+Static HTML, CSS and vanilla JavaScript. No build step; deployed on Vercel.
 
-- `index.html` — main page
-- `styles.css` — styles and responsive layout
-- `script.js` — mobile menu toggle
+## Structure
+- `index.html`: main page (hero, services, projects, contact)
+- `chapters.html` + `chapters/`: "Zero to Web3" guide, 7 chapters (PDF)
+- `styles.css`, `script.js`: styling and interactions
+- `og-image.jpg`, `favicon.png`, `*.webp`: optimized images
 
-## Run
-
-Open `index.html` in a browser to view the site.
-
-## Customize
-
-1. Replace the name and text inside `index.html` with your own information.
-2. Update the projects in the `#projects` section.
-3. Change the contact links to your real profiles.
+## Run locally
+Open `index.html` in a browser, or serve the folder: `npx serve .`
