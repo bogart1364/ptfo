@@ -162,32 +162,57 @@
           <p>Recent on-chain products, with the code open on GitHub.</p>
         </div>
         <div class="grid project-grid">
-          <article class="card project-card reveal" style="--i:0">
-            <h3>AgentDesk</h3>
-            <p>A control plane for AI agents that pay for APIs with x402 on Base. People create and fund agents, set spend caps and merchant allowlists, watch spending live, and halt an agent instantly. Identity is checked with Base Verify.</p>
-            <p>Runs in a local demo mode or in chain mode, with AgentRegistry and PolicyEngine contracts deployed on Base Sepolia (testnet).</p>
-            <ul class="tag-list"><li>Solidity</li><li>Base</li><li>x402</li><li>Node API</li></ul>
-            <a href="https://github.com/bogart1364/AgentDesk" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
-          </article>
-          <article class="card project-card reveal" style="--i:1">
-            <h3>Bond</h3>
-            <p>Non-custodial USDC escrow on Base. The payer locks funds in an open-source contract, the payee delivers, and the payer's confirmation releases the money. Disputes go to one arbiter, and an abandoned link refunds the payer after the deadline plus a 48-hour grace period.</p>
-            <p>Deployed on Base mainnet and Base Sepolia, source-verified on Basescan. Open source and not audited. No backend and no accounts: the frontend is static and reads everything from the chain. Includes tests and CI.</p>
-            <ul class="tag-list"><li>Solidity 0.8</li><li>Foundry</li><li>OpenZeppelin</li><li>USDC</li></ul>
-            <div class="card-actions"><a href="https://github.com/bogart1364/Bond" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a><a href="https://basescan.org/address/0x5F9a3bC9Dbb02066Fe265213952e590A109f6Ec6" target="_blank" rel="noopener" class="button small magnetic">Contract on Basescan</a></div>
-          </article>
-          <article class="card project-card reveal" style="--i:2">
-            <h3>Echoes</h3>
-            <p>A front-end demo for recording, tokenizing and listening to voice stories on Solana, built for a Superteam listing. Recording, wallet connection, AI audio cleanup and the devnet mint anchor are real. The marketplace prices are simulated, and the README says so.</p>
-            <ul class="tag-list"><li>Next.js</li><li>Solana</li><li>TypeScript</li></ul>
-            <div class="card-actions"><a href="https://github.com/bogart1364/ECHOES" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a><a href="https://echoes-drab.vercel.app/" target="_blank" rel="noopener" class="button small magnetic">Live demo</a></div>
-          </article>
-          <article class="card project-card reveal" style="--i:3">
-            <h3>Trade Agent</h3>
-            <p>A command console for Solana: type a swap or transfer in English or Persian, preview it, and approve it in your own wallet. Keys never leave the wallet. Routing comes from Jupiter and market data from DexScreener.</p>
-            <ul class="tag-list"><li>Next.js</li><li>Solana</li><li>Jupiter</li><li>Tests and CI</li></ul>
-            <div class="card-actions"><a href="https://github.com/bogart1364/solana-swap-agent" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a><a href="https://solana-swap-agent.vercel.app/" target="_blank" rel="noopener" class="button small magnetic">Live demo</a></div>
-          </article>
+          <article class="card project-card featured-card reveal" style="--i:0">
+            <div class="featured-shot"><img src="images/featured/agentdesk.webp" alt="" width="960" height="600" loading="lazy" /><span class="card-open" aria-hidden="true">Open live app</span></div>
+            <div class="featured-body">
+              <h3>AgentDesk</h3>
+              <p>A control plane for AI agents that pay for APIs with x402 on Base. People create and fund agents, set spend caps and merchant allowlists, watch spending live, and halt an agent instantly. Identity is checked with Base Verify.</p>
+              <p>Runs in a local demo mode or in chain mode, with AgentRegistry and PolicyEngine contracts deployed on Base Sepolia (testnet).</p>
+              <ul class="tag-list"><li>Solidity</li><li>Base</li><li>x402</li><li>Node API</li></ul>
+              <div class="card-actions">
+                <a href="https://github.com/bogart1364/AgentDesk" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+              </div>
+            </div>
+            <a class="card-link" href="https://agentdesk-amber.vercel.app/" target="_blank" rel="noopener" aria-label="Open AgentDesk live app"></a>
+                      </article>
+          <article class="card project-card featured-card reveal" style="--i:1">
+            <div class="featured-shot"><img src="images/featured/bond.webp" alt="" width="960" height="600" loading="lazy" /><span class="card-open" aria-hidden="true">Open live app</span></div>
+            <div class="featured-body">
+              <h3>Bond</h3>
+              <p>Non-custodial USDC escrow on Base. The payer locks funds in an open-source contract, the payee delivers, and the payer's confirmation releases the money. Disputes go to one arbiter, and an abandoned link refunds the payer after the deadline plus a 48-hour grace period.</p>
+              <p>Deployed on Base mainnet and Base Sepolia, source-verified on Basescan. Open source and not audited. No backend and no accounts: the frontend is static and reads everything from the chain. Includes tests and CI.</p>
+              <ul class="tag-list"><li>Solidity 0.8</li><li>Foundry</li><li>OpenZeppelin</li><li>USDC</li></ul>
+              <div class="card-actions">
+                <a href="https://github.com/bogart1364/Bond" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+                <a href="https://basescan.org/address/0x5F9a3bC9Dbb02066Fe265213952e590A109f6Ec6" target="_blank" rel="noopener" class="button small magnetic">Contract on Basescan</a>
+              </div>
+            </div>
+            <a class="card-link" href="https://bond404.vercel.app/" target="_blank" rel="noopener" aria-label="Open Bond live app"></a>
+                      </article>
+          <article class="card project-card featured-card reveal" style="--i:2">
+            <div class="featured-shot"><img src="images/featured/echoes.webp" alt="" width="960" height="600" loading="lazy" /><span class="card-open" aria-hidden="true">Open live app</span></div>
+            <div class="featured-body">
+              <h3>Echoes</h3>
+              <p>A front-end demo for recording, tokenizing and listening to voice stories on Solana, built for a Superteam listing. Recording, wallet connection, AI audio cleanup and the devnet mint anchor are real. The marketplace prices are simulated, and the README says so.</p>
+              <ul class="tag-list"><li>Next.js</li><li>Solana</li><li>TypeScript</li></ul>
+              <div class="card-actions">
+                <a href="https://github.com/bogart1364/ECHOES" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+              </div>
+            </div>
+            <a class="card-link" href="https://echoes-drab.vercel.app/" target="_blank" rel="noopener" aria-label="Open Echoes live app"></a>
+                      </article>
+          <article class="card project-card featured-card reveal" style="--i:3">
+            <div class="featured-shot"><img src="images/featured/trade-agent.webp" alt="" width="960" height="600" loading="lazy" /><span class="card-open" aria-hidden="true">Open live app</span></div>
+            <div class="featured-body">
+              <h3>Trade Agent</h3>
+              <p>A command console for Solana: type a swap or transfer in English or Persian, preview it, and approve it in your own wallet. Keys never leave the wallet. Routing comes from Jupiter and market data from DexScreener.</p>
+              <ul class="tag-list"><li>Next.js</li><li>Solana</li><li>Jupiter</li><li>Tests and CI</li></ul>
+              <div class="card-actions">
+                <a href="https://github.com/bogart1364/solana-swap-agent" target="_blank" rel="noopener" class="button small magnetic">View code on GitHub</a>
+              </div>
+            </div>
+            <a class="card-link" href="https://solana-swap-agent.vercel.app/" target="_blank" rel="noopener" aria-label="Open Trade Agent live app"></a>
+                      </article>
         </div>
       </div>
     </section>
