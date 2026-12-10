@@ -268,3 +268,35 @@ window.addEventListener('scroll', () => {
     heroCopy.style.transform = `translateY(${scrolled * 0.08}px)`;
   }
 });
+
+// ============================================
+// CONTACT FORM (sent through FormSubmit)
+// ============================================
+const contactFormEl = document.querySelector('.contact-form');
+if (contactFormEl) {
+  const status = document.createElement('p');
+  status.className = 'form-status';
+  status.setAttribute('role', 'status');
+  contactFormEl.appendChild(status);
+  contactFormEl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = contactFormEl.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.textContent = 'Sending...';
+    const data = Object.fromEntries(new FormData(contactFormEl).entries());
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/Ali.peirovii@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, _subject: 'New message from your portfolio', _captcha: 'false' })
+      });
+      const out = await res.json();
+      if (!res.ok || String(out.success) !== 'true') throw new Error('send failed');
+      status.textContent = 'Thanks, your message was sent.';
+      contactFormEl.reset();
+    } catch (_) {
+      status.textContent = 'The message could not be sent. Please email Ali.peirovii@gmail.com directly.';
+    }
+    btn.disabled = false;
+  });
+}

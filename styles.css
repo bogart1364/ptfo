@@ -1371,3 +1371,6 @@ a {
 @media (max-width: 760px) {
   #featured .project-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.form-status { min-height: 1.4em; margin: 0.75rem 0 0; color: var(--secondary); }
